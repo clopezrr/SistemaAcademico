@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Universidad Central – Acceso</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra superior -->
+  <header class="topbar">
+    <div class="brand">
+      <!-- Logotipo UNIVERSIDAS C -->
+       <span class="uc-text">UNIVERSIDAD CENTRAL</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- MENU CO RAIZ -->
+    <aside class="sidebar" aria-label="Menú lateral">
+      <details open class="group">
+        <summary>Opciones</summary>
+        <nav>
+          <a href="#" class="link">Identificarse</a>
+          <a href="#" class="link">Nuevo Ingreso</a>
+          <a href="#" class="link">Registrarse</a>
+          <a href="#" class="link">Olvidé mi contraseña</a>
+        </nav>
+      </details>
+
+      <details class="group">
+        <summary>Asistencia</summary>
+        <nav>
+          <a href="#" class="link">Contáctenos</a>
+        </nav>
+      </details>
+
+      <details class="group">
+        <summary>Legal</summary>
+        <nav>
+          <a href="#" class="link">Política de Privacidad</a>
+          <a href="#" class="link">Términos y Condiciones</a>
+        </nav>
+      </details>
+
+      <details class="group">
+        <summary>Mis Otras Áreas</summary>
+        <nav>
+          <a href="#" class="link">Consulta de Horarios</a>
+        </nav>
+      </details>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="content">
+      <section class="card" aria-labelledby="titulo-form">
+        <div class="avatar" aria-hidden="true">
+          <!-- ICONO MUÑECO (SVG) -->
+          <svg viewBox="0 0 24 24" width="72" height="72" role="img" aria-label="Usuario">
+            <circle cx="12" cy="8" r="4" fill="#ffffff"/>
+            <path d="M4 20a8 8 0 0 1 16 0" fill="#ffffff"/>
+          </svg>
+        </div>
+<!-- LABELS -->
+        <form class="form" autocomplete="off" novalidate>
+          <div class="field">
+            <label for="usuario">Usuario</label>
+            <input id="usuario" name="usuario" type="text" placeholder="Ingrese su usuario" />
+          </div>
+
+          <div class="field">
+            <label for="contrasena">Contraseña</label>
+            <input id="contrasena" name="contrasena" type="password" placeholder="Ingrese su contraseña" />
+          </div>
+<!-- Botones con sus acciones -->
+          <div class="actions">
+            <button type="reset" class="btn btn-secondary">Limpiar campos</button>
+            <button type="submit" class="btn btn-primary">Ingresar a mi cuenta</button>
+          </div>
+<!-- codigo para que recuerde informacin -->
+          <label class="remember">
+            <input type="checkbox" />
+            Recordar mi información la próxima vez que regrese a este sitio
+          </label>
+          <p class="hint">
+            (Le recomendamos <strong>NO</strong> marcar esta opción si esta computadora es de acceso público)
+          </p>
+        </form>
+
+        <div class="help">
+          <h3>¿Olvidó su contraseña?</h3>
+          <p><!-- Olvido -->
+            Si olvidó su contraseña, <a href="#" class="inline-link">Click aquí</a> para enviarle una nueva contraseña
+            a su dirección de correo electrónico.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Accesibilidad: permite colapsar/expandir con Enter en <summary>
+    document.querySelectorAll('summary').forEach(s => {
+      s.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); s.click(); }
+      });
+    });
+  </script>
+</body>
+</html>

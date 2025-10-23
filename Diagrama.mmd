@@ -1,0 +1,56 @@
+classDiagram
+  class Profesor {
+    -idProfesor: int
+    -nombre: string
+    -correo: string
+    -departamento: string
+    +asignarMateria()
+    +consultarMaterias() List
+    +consultarEstudiantes() List
+  }
+
+  class Materia {
+    -codigo: string
+    -nombre: string
+    -cuatrimestre: int
+    -creditos: int
+    -idProfesor: int
+    +registrarMateria()
+    +consultarEstudiantes() List
+  }
+
+  class Estudiante {
+    -idEstudiante: int
+    -nombre: string
+    -correo: string
+    -carrera: string
+    +consultarMaterias() List
+    +matricularMateria(codigo: string)
+  }
+
+  class Portal {
+    -idPortal: int
+    -nombre: string
+    -version: string
+    +iniciarSesion()
+    +mostrarPanelProfesor()
+    +mostrarPanelEstudiante()
+  }
+
+  class Usuario {
+    -idUsuario: int
+    -nombreUsuario: string
+    -contraseña: string
+    -rol: string
+    +iniciarSesion()
+    +cerrarSesion()
+  }
+
+  %% Relaciones
+  Profesor "1" -- "0..*" Materia : imparte
+  Materia "1" -- "0..*" Estudiante : inscrito
+  Estudiante "1" -- "1" Usuario : tiene
+  Profesor "1" -- "1" Usuario : pertenece
+  Portal "1" --> "many" Usuario : gestiona acceso
+  Portal "1" --> "many" Materia : muestra datos
+

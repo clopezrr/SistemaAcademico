@@ -1,0 +1,151 @@
+:root {
+  --teal: #24c8c2;
+  --dark-blue: #0b3e63;
+  --light-bg: #f5f7fa;
+  --white: #fff;
+  --gray-border: #dcdcdc;
+  --text: #1e293b;
+  --muted: #6b7280;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--light-bg);
+  color: var(--text);
+}
+
+/* Barra superior */
+.topbar {
+  background-color: var(--teal);
+  color: #07323e;
+  padding: 15px 25px;
+  font-weight: bold;
+  font-size: 18px;
+  letter-spacing: 0.5px;
+}
+
+.logo span {
+  background-color: var(--dark-blue);
+  color: var(--white);
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin-right: 8px;
+}
+
+/* Estructura */
+.layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: calc(100vh - 80px);
+}
+
+/* Sidebar */
+.sidebar {
+  background-color: var(--dark-blue);
+  color: var(--white);
+  padding: 10px 0;
+}
+
+.sidebar details {
+  margin: 5px 0;
+}
+
+.sidebar summary {
+  background-color: var(--teal);
+  color: #07323e;
+  font-weight: bold;
+  padding: 8px 14px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.sidebar summary::-webkit-details-marker {
+  display: none;
+}
+
+.sidebar a {
+  display: block;
+  color: var(--white);
+  text-decoration: none;
+  padding: 8px 20px;
+  font-size: 14px;
+}
+
+.sidebar a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Contenido principal */
+.content {
+  background-color: var(--white);
+  padding: 30px;
+}
+
+.banner img {
+  display: block;
+  max-width: 80%;
+  height: auto;
+  margin: 0 auto 20px;
+  border-radius: 6px;
+}
+
+/* Noticias */
+.news {
+  background-color: var(--white);
+  border: 1px solid var(--gray-border);
+  border-radius: 4px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.news h3 {
+  background-color: #f0f0f0;
+  padding: 10px;
+  font-size: 15px;
+  border-bottom: 1px solid var(--gray-border);
+  margin-bottom: 10px;
+}
+
+.notice h4 {
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.notice p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Pie de página */
+footer {
+  text-align: center;
+  padding: 15px;
+  font-size: 13px;
+  color: var(--muted);
+  background-color: var(--white);
+  border-top: 1px solid var(--gray-border);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    display: flex;
+    overflow-x: auto;
+  }
+  .sidebar details {
+    flex: 1;
+  }
+  .banner img {
+    max-width: 100%;
+  }
+}
